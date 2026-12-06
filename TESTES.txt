@@ -1,0 +1,29 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> orbita-intranet@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ Distribuicao independente sem rotas, dominios ou imports da plataforma anterior (13.231775ms)
+▶ PostgreSQL: instalacao, acesso, autoria, interacoes e revogacao
+  ✔ Membro cria card e perfil (6.880301ms)
+  ✔ Nao membro nao le dados ou RPC (4.827239ms)
+  ✔ Anonimo sem acesso mesmo conhecendo URL (1.240879ms)
+  ✔ B le card de A mas nao pode editar ou excluir (3.473411ms)
+  ✔ Autoria nao pode ser falsificada na criacao ou alteracao (4.769302ms)
+  ✔ B pode comentar, avaliar, curtir, salvar e colaborar (11.337243ms)
+  ✔ Notas fora de faixa e reacoes em nome de outro usuario sao negadas (2.35716ms)
+  ✔ A edita preservando interacoes e so muda sua propria imagem (5.103905ms)
+  ✔ Storage: so o dono grava e exclui seu prefixo (5.717851ms)
+  ✔ A nao pode editar perfil de B (2.145691ms)
+  ✔ Revogar acesso bloqueia dados e arquivos imediatamente nas politicas (2.884744ms)
+  ✔ Exclusao pelo autor remove comentarios e reacoes em cascata (2.426534ms)
+✔ PostgreSQL: instalacao, acesso, autoria, interacoes e revogacao (1111.133398ms)
+✔ Servidor estatico e pacote precompilado (80.241799ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1214.177058

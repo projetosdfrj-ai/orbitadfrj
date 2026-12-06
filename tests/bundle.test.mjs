@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readdir,readFile} from 'node:fs/promises';import path from 'node:path';
+async function* files(dir){for(const e of await readdir(dir,{withFileTypes:true})){const p=path.join(dir,e.name);if(e.isDirectory())yield* files(p);else yield p}}
+test('Distribuicao independente sem rotas, dominios ou imports da plataforma anterior',async()=>{for(const folder of ['src','web','server'])for await(const p of files(folder)){if(!/\.(tsx?|m?js|html|css)$/.test(p))continue;const s=await readFile(p,'utf8');assert.doesNotMatch(s,/chatgpt\.com|openai\.com|oai-authenticated|signin-with-chatgpt|signout-with-chatgpt|cloudflare:workers|from ["']next\//i,p);assert.doesNotMatch(s,/@import\s+url\([^)]*https:/i,p)}});

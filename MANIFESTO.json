@@ -1,0 +1,17 @@
+{
+  "app": "Orbita",
+  "version": "1.0.0-supabase",
+  "date": "2026-12-03",
+  "backend": "Supabase Auth + PostgreSQL + Storage",
+  "frontend_prebuilt": true,
+  "runtime_dependencies": [
+    "Supabase project configured by company",
+    "HTTPS frontend hosting"
+  ],
+  "optional_runtime": "Node.js 24 or Docker",
+  "uses_gpt_or_openai_services": false,
+  "has_production_keys": false,
+  "has_previous_production_data": false,
+  "local_tests_passed": 15,
+  "live_supabase_integration_tested": false
+}

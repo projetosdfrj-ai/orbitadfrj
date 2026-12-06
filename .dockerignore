@@ -1,0 +1,6 @@
+*
+!server/
+!server/**
+!web/
+!web/**
+!Dockerfile
