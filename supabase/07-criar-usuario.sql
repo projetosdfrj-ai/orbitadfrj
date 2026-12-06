@@ -7,15 +7,15 @@ begin;
 
 alter table public.orbita_memberships add column must_change_password boolean not null default false;
 
--- Senha temporaria: 16 caracteres sem simbolos ambiguos (0/O, 1/l/I), com
+-- Senha temporaria: 8 caracteres sem simbolos ambiguos (0/O, 1/l/I), com
 -- maiuscula, minuscula e numero garantidos, gerados com bytes aleatorios.
 create function orbita_private.temp_password() returns text language plpgsql volatile set search_path='' as $$
 declare
  sets text[] := array['ABCDEFGHJKLMNPQRSTUVWXYZ','abcdefghijkmnpqrstuvwxyz','23456789'];
  alphabet text := sets[1]||sets[2]||sets[3];
- b bytea := extensions.gen_random_bytes(16); pw text := ''; i int;
+ b bytea := extensions.gen_random_bytes(8); pw text := ''; i int;
 begin
- for i in 0..15 loop
+ for i in 0..7 loop
   pw := pw || case when i<3 then substr(sets[i+1], 1+get_byte(b,i)%length(sets[i+1]), 1)
                    else substr(alphabet, 1+get_byte(b,i)%length(alphabet), 1) end;
  end loop;
