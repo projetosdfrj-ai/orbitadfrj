@@ -1,5 +1,5 @@
 import {useEffect,useMemo,useState} from 'react';
-import {ArrowLeft,BarChart3,Users,Layers,MessageSquare,Search,Trash2,ShieldCheck,ShieldOff,UserX,UserCheck,MailPlus,X,RefreshCw} from 'lucide-react';
+import {ArrowLeft,BarChart3,Users,Layers,MessageSquare,Search,Trash2,ShieldCheck,ShieldOff,UserX,UserCheck,UserPlus,Copy,Check,X,RefreshCw} from 'lucide-react';
 import {sb} from './client';
 import ThemeToggle from './ThemeToggle';
 
@@ -95,8 +95,10 @@ function People({myId,say}:{myId:string;say:(m:string,b?:boolean)=>void}){
  }catch(e:any){say(e.message,true)}}
  useEffect(()=>{load()},[]);
  async function act(id:string,fn:string,args:any,msg:string){setBusy(id);setConfirm(null);try{await call(fn,args);say(msg);await load()}catch(e:any){say(e.message,true)}finally{setBusy('')}}
- async function invite(e:any){e.preventDefault();const f=new FormData(e.target),email=String(f.get('email')||'').trim();setBusy('invite');
-  try{const r=await call<string>('orbita_admin_invite',{address:email,admin:f.get('admin')==='on'});e.target.reset();say(r==='liberado'?`${email} já tinha conta: acesso liberado.`:`Convite registrado. Quando o TI criar a conta de ${email}, o acesso entra liberado.`);await load()}catch(e:any){say(e.message,true)}finally{setBusy('')}}
+ const[created,setCreated]=useState<{email:string;password:string}|null>(null),[copied,setCopied]=useState(false);
+ async function create(e:any){e.preventDefault();const f=new FormData(e.target),email=String(f.get('email')||'').trim();setBusy('create');setCreated(null);setCopied(false);
+  try{const r=await call<{email:string;password:string}>('orbita_admin_create_user',{address:email,admin:f.get('admin')==='on'});e.target.reset();setCreated(r);say(`Usuário ${r.email} criado.`);await load()}catch(e:any){say(e.message,true)}finally{setBusy('')}}
+ async function copy(){if(!created)return;try{await navigator.clipboard.writeText(`Acesso à Órbita\nEndereço: ${location.origin}\nUsuário: ${created.email}\nSenha temporária: ${created.password}\nNo primeiro acesso, o sistema pede para trocar a senha.`);setCopied(true)}catch{say('Não foi possível copiar. Selecione e copie manualmente.',true)}}
  const list=useMemo(()=>(users||[]).filter(u=>{
   const st=!u.member?'sem':u.active?'ativo':'inativo';
   if(filter==='admins'?!u.is_admin:filter!=='todos'&&filter!==st)return false;
@@ -106,9 +108,10 @@ function People({myId,say}:{myId:string;say:(m:string,b?:boolean)=>void}){
  const count=(k:string)=>users.filter(u=>k==='admins'?u.is_admin:k==='todos'||(!u.member?'sem':u.active?'ativo':'inativo')===k).length;
  return <div className="admin-stack">
   <section className="admin-card">
-   <h3><MailPlus size={17}/> Convidar pessoa</h3>
-   <p className="admin-sub">Registre o e-mail aprovado. Se a conta já existir, o acesso é liberado na hora; senão, ele é liberado automaticamente quando o TI criar a conta no Supabase.</p>
-   <form className="admin-invite" onSubmit={invite}><input name="email" type="email" required placeholder="nome@empresa.com.br" aria-label="E-mail"/><label className="admin-check"><input type="checkbox" name="admin"/> Entrar como admin</label><button className="primary" disabled={busy==='invite'}>{busy==='invite'?'Enviando...':'Convidar'}</button></form>
+   <h3><UserPlus size={17}/> Criar usuário</h3>
+   <p className="admin-sub">A conta é criada na hora, com uma senha temporária. Nenhum e-mail é enviado: copie os dados e passe para a pessoa. No primeiro acesso, ela é obrigada a trocar a senha.</p>
+   <form className="admin-invite" onSubmit={create}><input name="email" type="email" required placeholder="nome@empresa.com.br" aria-label="E-mail"/><label className="admin-check"><input type="checkbox" name="admin"/> Criar como admin</label><button className="primary" disabled={busy==='create'}>{busy==='create'?'Criando...':'Criar usuário'}</button></form>
+   {created&&<div className="admin-created" role="status"><div><small>Usuário</small><code>{created.email}</code></div><div><small>Senha temporária</small><code>{created.password}</code></div><button className="primary" onClick={copy}>{copied?<><Check size={15}/> Copiado</>:<><Copy size={15}/> Copiar usuário e senha</>}</button><button aria-label="Fechar" title="Fechar (a senha não poderá ser vista de novo)" onClick={()=>setCreated(null)}><X size={15}/></button><p>Esta senha aparece só agora. Depois de fechar, não dá para ver de novo.</p></div>}
    {invites.length>0&&<ul className="admin-invites">{invites.map(i=><li key={i.email}><span>{i.email}{i.is_admin&&<em className="tag is-admin">admin</em>}</span><small>convidado em {date(i.created_at)}</small><button aria-label={'Cancelar convite de '+i.email} title="Cancelar convite" onClick={()=>act(i.email,'orbita_admin_cancel_invite',{address:i.email},'Convite cancelado.')}><X size={15}/></button></li>)}</ul>}
   </section>
   <section className="admin-card">

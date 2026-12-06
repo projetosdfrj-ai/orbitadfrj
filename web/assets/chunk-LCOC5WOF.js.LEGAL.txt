@@ -81,7 +81,6 @@ lucide-react/dist/esm/icons/image-plus.js:
 lucide-react/dist/esm/icons/layers.js:
 lucide-react/dist/esm/icons/layout-grid.js:
 lucide-react/dist/esm/icons/lightbulb.js:
-lucide-react/dist/esm/icons/mail-plus.js:
 lucide-react/dist/esm/icons/menu.js:
 lucide-react/dist/esm/icons/message-circle.js:
 lucide-react/dist/esm/icons/message-square.js:
@@ -97,6 +96,7 @@ lucide-react/dist/esm/icons/star.js:
 lucide-react/dist/esm/icons/thumbs-up.js:
 lucide-react/dist/esm/icons/trash-2.js:
 lucide-react/dist/esm/icons/user-check.js:
+lucide-react/dist/esm/icons/user-plus.js:
 lucide-react/dist/esm/icons/user-x.js:
 lucide-react/dist/esm/icons/users.js:
 lucide-react/dist/esm/icons/x.js:
